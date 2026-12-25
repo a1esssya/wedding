@@ -5,7 +5,7 @@
 @font-face{font-family:Cormorant;src:url(assets/cormorant-latin.woff2) format("woff2");font-weight:300 700;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
 
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
-html{background:var(--sand);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html{overflow-x:hidden;background:var(--sand);-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{background:var(--sand);color:var(--wine);font:600 var(--text)/1.25 Cormorant,"Cormorant Garamond",Georgia,serif;text-align:center;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
 svg{fill:currentColor;display:block}
 img{display:block;max-width:100%}
@@ -15,8 +15,10 @@ h1,h2{font:inherit}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .land{display:none!important}
 
-/* --u — единица размера: 1% ширины телефона, но не больше 7px и с учётом высоты экрана */
-:root{--u:min(1vw,7px,max(3.200px,.53vh));--text:max(15px,calc(4.350*var(--u)));--line:calc(.8*var(--u));--gap:calc(1.200*var(--u));--r:calc(8.500*var(--u))}
+/* --u — единица размера: 1% ширины телефона, но на планшете ограничена ниже */
+:root{--u:1vw;--text:max(15px,calc(4.350*var(--u)));--line:calc(.8*var(--u));--gap:calc(1.200*var(--u));--r:calc(8.500*var(--u))}
+
+@media (orientation:portrait) and (min-width:600px){:root{--u:min(1vw,7px,max(5px,.53vh))}}
 
 /* ---------- Рамка ---------- */
 .card{min-height:100vh;min-height:100svh;display:flex;justify-content:center;
@@ -29,9 +31,9 @@ h1,h2{font:inherit}
 .tl,.tr{top:calc(5*var(--u))}.bl,.br{bottom:calc(5*var(--u))}
 .tl,.bl{left:calc(5*var(--u))}.tr,.br{right:calc(5*var(--u))}
 .wave{position:absolute;pointer-events:none}
-.top,.bottom{left:20%;right:20%;height:calc(2.400*var(--u));background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2280%22%20height%3D%2214%22%20viewBox%3D%220%200%2080%2014%22%3E%3Cpath%20d%3D%22M-20%202Q0%202%2020%207T60%207T100%207%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22M0%207C13%200%2027%200%2040%207S67%2014%2080%207%22%20fill%3D%22none%22%20stroke%3D%22%23750e23%22%20stroke-width%3D%222.200%22%2F%3E%3C%2Fsvg%3E") 0 0/calc(11*var(--u)) 100% round no-repeat;background-repeat:round no-repeat}
+.top,.bottom{left:20%;right:20%;height:calc(2.400*var(--u));background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2280%22%20height%3D%2214%22%20viewBox%3D%220%200%2080%2014%22%3E%3Cpath%20d%3D%22M-80%207C-67%200%20-53%200%20-40%207S-13%2014%200%207S27%200%2040%207S67%2014%2080%207S107%200%20120%207%22%20fill%3D%22none%22%20stroke%3D%22%23750e23%22%20stroke-width%3D%222.200%22%2F%3E%3C%2Fsvg%3E") 0 0/calc(11*var(--u)) 100% round no-repeat;background-repeat:round no-repeat}
 .top{top:calc(2.400*var(--u))}.bottom{bottom:calc(2.400*var(--u))}
-.left,.right{top:calc(26*var(--u));bottom:calc(26*var(--u));width:calc(2.200*var(--u));background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2214%22%20height%3D%2280%22%20viewBox%3D%220%200%2014%2080%22%3E%3Cpath%20d%3D%22M7%200C0%2013%200%2027%207%2040S14%2067%207%2080%22%20fill%3D%22none%22%20stroke%3D%22%23750e23%22%20stroke-width%3D%222.200%22%2F%3E%3C%2Fsvg%3E") 0 0/100% calc(11*var(--u));background-repeat:no-repeat round}
+.left,.right{top:calc(26*var(--u));bottom:calc(26*var(--u));width:calc(2.200*var(--u));background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2214%22%20height%3D%2280%22%20viewBox%3D%220%200%2014%2080%22%3E%3Cpath%20d%3D%22M7%20-80C0%20-67%200%20-53%207%20-40S14%20-13%207%200S0%2027%207%2040S14%2067%207%2080S0%20107%207%20120%22%20fill%3D%22none%22%20stroke%3D%22%23750e23%22%20stroke-width%3D%222.200%22%2F%3E%3C%2Fsvg%3E") 0 0/100% calc(11*var(--u));background-repeat:no-repeat round}
 .left{left:calc(2.200*var(--u))}.right{right:calc(2.200*var(--u))}
 
 /* Надписи-контуры: --w — ширина слова, --k — масштаб */
@@ -51,7 +53,7 @@ h1,h2{font:inherit}
 .hero .frame{padding:calc(6*var(--u)) 0 0;overflow:hidden;justify-content:space-between}
 .hero .bl,.hero .br,.hero .bottom,.hero .rule{display:none}
 .hello{flex:1;display:flex;flex-direction:column}
-.hello{gap:calc(2.500*var(--u))}
+.hello{gap:calc(4.500*var(--u))}
 .hello .date,.hello h1{margin-block:auto}
 .string{width:100%}
 .string path:first-child{fill:none;stroke:currentColor;stroke-width:3;stroke-dasharray:1;animation:draw 1.600s ease-out both}
@@ -59,7 +61,7 @@ h1,h2{font:inherit}
 .hero .date{--k:.066}
 h1{--k:.0955}
 h1 .w+.w.port{margin-top:calc(-3.500*var(--u))}
-.couple{position:relative;padding-top:calc(24*var(--u));margin:calc(5*var(--u)) 0 -1px}
+.couple{position:relative;padding-top:calc(24*var(--u));margin:calc(1*var(--u)) 0 -1px}
 .couple img{width:97%;height:auto;margin-inline:auto}
 .label{position:absolute;--k:.084}
 .label .arrow{position:absolute}
@@ -82,6 +84,7 @@ h1 .w+.w.port{margin-top:calc(-3.500*var(--u))}
 .code img{width:100%;height:auto}
 .code .heart{position:absolute;width:16%;left:42%;top:42.800%}
 .chat{display:grid;grid-template-columns:auto calc(8*var(--u)) 1fr;align-items:center;gap:calc(1.500*var(--u))}
+.chat .arrow{width:calc(8*var(--u));height:calc(3.430*var(--u))}
 .chat p{font-size:max(14px,calc(3.300*var(--u)))}
 
 /* ---------- 3. Тайминг и локация ---------- */
@@ -139,6 +142,7 @@ address a{text-decoration-color:rgb(117 14 35/.35)}
   .code{width:calc(9*var(--u))}
   .qr{font-size:max(14px,calc(1.300*var(--u)))}
   .chat{grid-template-columns:auto calc(2.400*var(--u)) 1fr;gap:calc(.6*var(--u))}
+  .chat .arrow{width:calc(2.400*var(--u));height:calc(1.030*var(--u))}
   .chat p{font-size:max(14px,calc(1.150*var(--u)))}
 
   .day .col{align-self:stretch;justify-content:center;flex:1 1 0;padding:0 calc(3*var(--u))}
